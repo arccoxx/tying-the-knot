@@ -9,6 +9,9 @@ beyond GHC.
 | `TyingTheKnot.hs` | Laziness lets a value be used before it is computed: a self-referential list, a one-pass computation that uses its own total, a ring whose nodes point at nodes not yet built, and a loop with no consistent answer. |
 | `Tardis.hs` | A monad with one state flowing forwards and one flowing backwards, written from scratch. (The packaged version is `tardis` on Hackage.) |
 | `Computers.hs` | The abstract computer, the subcomputer, Turing's oracle machine, and three ways to fill in an oracle: postulated, sound, and naively closed. |
+| `StoredPrograms.hs` | Two ways to fit a lot into little storage: a one-byte rule that generates 255 screens, and a table that solves tic-tac-toe (5,478 positions, a draw). |
+| `Futamura.hs` | A partial evaluator. It specialises `power(x, n)` to `n = 5`, writes the result to disk as a new Haskell file, runs it, and checks it against the interpreter. |
+| `Quine.hs` | A program whose output is its own source. Check with `runghc Quine.hs \| cmp - Quine.hs`. |
 
 ## Run
 
@@ -16,9 +19,12 @@ beyond GHC.
 runghc TyingTheKnot.hs
 runghc Tardis.hs
 runghc Computers.hs
+runghc StoredPrograms.hs
+runghc Futamura.hs
+runghc Quine.hs
 ```
 
-Tested with GHC 9.4.7. All three compile with `-Wall` and no warnings.
+Tested with GHC 9.4.7. Every file compiles with `-Wall` and no warnings, except `Quine.hs`, which has to be a single line and so leaves out its type signature. `Futamura.hs` calls `runghc` to run the file it generates.
 
 ## The one rule
 
