@@ -11,6 +11,7 @@ beyond GHC.
 | `Computers.hs` | The abstract computer, the subcomputer, Turing's oracle machine, and three ways to fill in an oracle: postulated, sound, and naively closed. |
 | `StoredPrograms.hs` | Two ways to fit a lot into little storage: a one-byte rule that generates 255 screens, and a table that solves tic-tac-toe (5,478 positions, a draw). |
 | `Futamura.hs` | A partial evaluator. It specialises `power(x, n)` to `n = 5`, writes the result to disk as a new Haskell file, runs it, and checks it against the interpreter. |
+| `Qudit.lhs` | The file that ties the others together, written as literate Haskell with a plain-language comment above every line of code. Every computer here seen three ways: one arbitrarily long number, a grid of 0s and 1s, and a d-level quantum system (a qudit). Includes Grover search with an oracle gate, two qudits as a 2D grid, and notes on sizing a simulation for a 16 GB graphics card. |
 | `FourValued.hs` | Belnap's four-valued logic: true, false, both, neither. A contradiction about one fact does not spread. Ends with a one-qubit check showing that "both" is not quantum superposition. |
 | `Quine.hs` | A program whose output is its own source. Check with `runghc Quine.hs \| cmp - Quine.hs`. |
 
@@ -22,6 +23,7 @@ runghc Tardis.hs
 runghc Computers.hs
 runghc StoredPrograms.hs
 runghc Futamura.hs
+runghc Qudit.lhs
 runghc FourValued.hs
 runghc Quine.hs
 ```
